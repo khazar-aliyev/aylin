@@ -345,10 +345,10 @@ const stop=()=>{clearInterval(ping);box.replaceChildren()};
 addEventListener('message',e=>{
   if(e.origin!==YT||e.source!==box.firstChild?.contentWindow)return;
   let d;try{d=JSON.parse(e.data)}catch{return}
-  if(d.event==='onError'||d.info?.videoData?.errorCode){clearInterval(ping);show(`https://open.spotify.com/embed/track/${TRACK}?theme=0`)}
+  if(d.event==='onError'||d.info?.videoData?.errorCode){clearInterval(ping);box.style.height='152px';show(`https://open.spotify.com/embed/track/${TRACK}?theme=0`)}
 });
 song.onclick=()=>{
-  const on=box.hidden;box.hidden=!on;stop();
+  const on=box.hidden;box.hidden=!on;stop();box.style.height='';
   if(on){const f=show(`${YT}/embed/${ID}?autoplay=1&playsinline=1&loop=1&playlist=${ID}&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`);
     f.onload=()=>{let n=0;clearInterval(ping);ping=setInterval(()=>{if(++n>40)clearInterval(ping);
       f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),YT);
